@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KMIT Clubs Hub - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --kmit-primary: #1e293b;
+      --kmit-secondary: #2563eb;
+      --kmit-accent: #f59e0b;
+      --kmit-light: #f8fafc;
+      --kmit-dark: #0f172a;
+      --kmit-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: var(--kmit-light);
+      color: #333;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(15, 23, 42, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      padding: 15px 0;
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar.scrolled {
+      background: rgba(15, 23, 42, 0.98);
+      padding: 10px 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--kmit-accent) !important;
+      font-size: 1.5rem;
+    }
+
+    .nav-link {
+      color: #e2e8f0 !important;
+      font-weight: 500;
+      margin: 0 8px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--kmit-accent) !important;
+    }
+
+    .nav-link.active {
+      color: var(--kmit-accent) !important;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--kmit-accent);
+    }
+
+    /* Hero Section - Video Background without blue overlay */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeIn 2s ease-in forwards, slowZoom 40s ease-in-out infinite alternate;
+    }
+
+    /* Removed the blue overlay */
+    /* .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(37, 117, 252, 0.7), rgba(106, 17, 203, 0.7));
+      z-index: 2;
+    } */
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      animation: fadeSlideUp 1.5s ease;
+      max-width: 800px;
+      padding: 0 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      margin-bottom: 2.5rem;
+      color: #f1f5f9;
+      line-height: 1.6;
+    }
+
+    .hero .btn {
+      padding: 14px 35px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 10px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background-color: var(--kmit-secondary);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--kmit-accent);
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline-light:hover {
+      background-color: white;
+      color: var(--kmit-dark);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.4);
+      transform: translateY(-3px);
+    }
+
+    /* Stats Section */
+    .stats-section {
+      padding: 80px 0;
+      background-color: white;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      background: white;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-icon {
+      font-size: 2.5rem;
+      color: var(--kmit-secondary);
+      margin-bottom: 15px;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--kmit-dark);
+      margin-bottom: 5px;
+    }
+
+    .stat-text {
+      font-size: 1.1rem;
+      color: #64748b;
+    }
+
+    /* Featured Clubs Section */
+    .clubs-section {
+      padding: 100px 0;
+      background-color: #f1f5f9;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--kmit-dark);
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      font-size: 1.2rem;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .club-card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      background: white;
+      margin-bottom: 30px;
+      height: 100%;
+    }
+
+    .club-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .club-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .club-content {
+      padding: 25px;
+    }
+
+    .club-category {
+      display: inline-block;
+      background: var(--kmit-gradient);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      margin-bottom: 15px;
+    }
+
+    .club-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--kmit-dark);
+    }
+
+    .club-description {
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .club-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* Events Section */
+    .events-section {
+      padding: 100px 0;
+      background-color: white;
+    }
+
+    .event-card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      background: white;
+      margin-bottom: 30px;
+    }
+
+    .event-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .event-date {
+      background: var(--kmit-gradient);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      width: 80px;
+      border-radius: 10px;
+      margin: -40px 0 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .event-day {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .event-month {
+      font-size: 0.9rem;
+    }
+
+    .event-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .event-content {
+      padding: 25px;
+    }
+
+    .event-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--kmit-dark);
+    }
+
+    .event-info {
+      display: flex;
+      align-items: center;
+      color: #64748b;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+    }
+
+    .event-info i {
+      margin-right: 8px;
+      color: var(--kmit-secondary);
+    }
+
+    .event-description {
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 100px 0;
+      background: var(--kmit-gradient);
+      color: white;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons .btn {
+      padding: 12px 30px;
+      margin: 0 10px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .btn-light {
+      background-color: white;
+      color: var(--kmit-secondary);
+    }
+
+    .btn-light:hover {
+      background-color: #f1f5f9;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline-light:hover {
+      background-color: white;
+      color: var(--kmit-secondary);
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--kmit-dark);
+      color: white;
+      padding: 80px 0 20px;
+    }
+
+    .footer h5 {
+      position: relative;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .footer h5:after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--kmit-accent);
+    }
+
+    .footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: var(--kmit-accent);
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      font-size: 1.2rem;
+      color: white;
+      margin-right: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      background: var(--kmit-accent);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.15); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      
+      .cta-section h2 {
+        font-size: 2rem;
+      }
+      
+      .cta-buttons .btn {
+        display: block;
+        margin: 10px auto;
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="kmit.png" alt="KMIT Logo" width="55" height="55" class="me-2 rounded-circle">
+        <span>KMIT Clubs Hub</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index1.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="./frontend/register.html">Register</a></li>
+          <li class="nav-item"><a class="nav-link" href="./frontend/login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="./frontend/clubs.html">Clubs</a></li>
+          <li class="nav-item"><a class="nav-link" href="./frontend/event.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="./frontend/about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- Video background without blue overlay -->
+    <video autoplay muted loop playsinline>
+      <source src="kmit_background.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="hero-content">
+      <h1>Find Your Community at KMIT</h1>
+      <p>Discover clubs, connect with peers, and explore endless opportunities. Join the vibrant campus life at KMIT.</p>
+      <a href="./frontend/clubs.html" class="btn btn-primary">Explore Clubs</a>
+      <a href="./frontend/event.html" class="btn btn-outline-light">Upcoming Events</a>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-number">25+</div>
+            <div class="stat-text">Active Clubs</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="stat-number">120+</div>
+            <div class="stat-text">Events This Year</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="stat-number">1500+</div>
+            <div class="stat-text">Student Members</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-number">50+</div>
+            <div class="stat-text">Awards & Achievements</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Clubs Section -->
+  <section class="clubs-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Featured Clubs</h2>
+        <p>Explore our diverse range of student-led clubs and organizations</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="club-card">
+            <div class="club-img" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+            <div class="club-content">
+              <span class="club-category">Technology</span>
+              <h3 class="club-title">CodeCrafters</h3>
+              <p class="club-description">A club for coding enthusiasts to collaborate on projects, participate in hackathons, and learn new technologies.</p>
+              <div class="club-meta">
+                <span><i class="fas fa-users"></i> 120 Members</span>
+                <span><i class="fas fa-calendar"></i> Weekly Meetings</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="club-card">
+            <div class="club-img" style="background-image: url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+            <div class="club-content">
+              <span class="club-category">Arts</span>
+              <h3 class="club-title">Creative Canvas</h3>
+              <p class="club-description">Express your creativity through various art forms including painting, sketching, and digital art.</p>
+              <div class="club-meta">
+                <span><i class="fas fa-users"></i> 85 Members</span>
+                <span><i class="fas fa-calendar"></i> Bi-weekly Sessions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="club-card">
+            <div class="club-img" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+            <div class="club-content">
+              <span class="club-category">Sports</span>
+              <h3 class="club-title">Sports Enthusiasts</h3>
+              <p class="club-description">From basketball to cricket, join fellow sports lovers for regular matches and tournaments.</p>
+              <div class="club-meta">
+                <span><i class="fas fa-users"></i> 200 Members</span>
+                <span><i class="fas fa-calendar"></i> Weekend Games</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section class="events-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Upcoming Events</h2>
+        <p>Don't miss out on these exciting campus events</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="event-card">
+            <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+            <div class="event-date">
+              <div class="event-day">15</div>
+              <div class="event-month">OCT</div>
+            </div>
+            <div class="event-content">
+              <h3 class="event-title">Annual Tech Fest</h3>
+              <div class="event-info">
+                <i class="fas fa-map-marker-alt"></i> Main Auditorium
+              </div>
+              <div class="event-info">
+                <i class="fas fa-clock"></i> 9:00 AM - 5:00 PM
+              </div>
+              <p class="event-description">Join us for a day of innovation, workshops, and competitions showcasing the best of technology.</p>
+              <a href="#" class="btn btn-sm btn-primary">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-6">
+          <div class="event-card">
+            <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+            <div class="event-date">
+              <div class="event-day">22</div>
+              <div class="event-month">OCT</div>
+            </div>
+            <div class="event-content">
+              <h3 class="event-title">Cultural Night</h3>
+              <div class="event-info">
+                <i class="fas fa-map-marker-alt"></i> College Grounds
+              </div>
+              <div class="event-info">
+                <i class="fas fa-clock"></i> 6:00 PM - 11:00 PM
+              </div>
+              <p class="event-description">An evening of music, dance, and performances celebrating the diverse cultures at KMIT.</p>
+              <a href="#" class="btn btn-sm btn-primary">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Join Our Community?</h2>
+      <p>Become part of the vibrant KMIT community. Register now to explore clubs, attend events, and connect with like-minded peers.</p>
+      <div class="cta-buttons">
+        <a href="./frontend/register.html" class="btn btn-light">Register Now</a>
+        <a href="./frontend/login.html" class="btn btn-outline-light">Login</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-5">
+          <h5>KMIT Clubs Hub</h5>
+          <p class="mt-3">Where Passion Meets Opportunity. Connecting students with clubs and organizations that match their interests.</p>
+          <p>Keshav Memorial Institute of Technology, Hyderabad</p>
+        </div>
+
+        <div class="col-lg-2 col-md-6 mb-5">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled footer-links">
+            <li><a href="index1.html">Home</a></li>
+            <li><a href="./frontend/login.html">Login</a></li>
+            <li><a href="./frontend/register.html">Register</a></li>
+            <li><a href="./frontend/clubs.html">Clubs</a></li>
+            <li><a href="./frontend/event.html">Events</a></li>
+            <li><a href="./frontend/about.html">About</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Contact Info</h5>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><i class="fas fa-envelope me-2"></i> clubs@kmit.edu</li>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i> +91 9876543210</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> KMIT, Hyderabad</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-5">
+          <h5>Connect With Us</h5>
+          <div class="mt-3">
+            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>&copy; 2025 KMIT Clubs Hub. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        document.querySelector('.navbar').classList.add('scrolled');
+      } else {
+        document.querySelector('.navbar').classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
